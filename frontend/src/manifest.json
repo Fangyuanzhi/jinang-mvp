@@ -1,0 +1,25 @@
+{
+  "name": "锦囊",
+  "appid": "",
+  "description": "时间驱动的专属生活决策助手",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false, "es6": true, "postcss": true, "minified": true },
+    "usingComponents": true,
+    "permission": {},
+    "requiredPrivateInfos": [],
+    "subscribeMessage": {
+      "tmplIds": []
+    }
+  },
+  "h5": {
+    "title": "锦囊",
+    "router": { "mode": "history", "base": "/" },
+    "devServer": { "port": 5173, "https": false }
+  },
+  "vueVersion": "3"
+}

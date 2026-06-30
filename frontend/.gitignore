@@ -1,0 +1,9 @@
+node_modules
+dist
+unpackage
+.cache
+.idea
+.vscode
+.DS_Store
+*.local
+.env

@@ -1,0 +1,6 @@
+/bin/*
+!/.gitkeep
+*.log
+tmp/
+.env
+configs/config.local.yaml

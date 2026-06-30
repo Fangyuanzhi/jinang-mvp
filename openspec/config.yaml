@@ -1,0 +1,26 @@
+schema: spec-driven
+
+context: |
+  产品：锦囊 双端 MVP（微信小程序 + H5 网页版）
+  后端：Go 1.23 + Gin 1.10 + GORM + MySQL 8 + Redis 7 + robfig/cron
+  前端：uni-app 3 (Vue 3 + Pinia + TypeScript)，编译微信小程序与 H5
+  规约：所有数据采集遵循「最小必要 + 用户主动」，禁止读取通讯录/好友列表/后台行为
+  合规：财经只提醒不预测，票务只跳转不交易，禁用绝对化表述
+  Conventional Commits：feat(scope): subject / fix(scope): subject
+  分支：main 稳定，change/<id> 实施
+
+rules:
+  proposal:
+    - 包含 Why / What Changes / Impact 三个小节
+    - 必须列出 Non-goals
+    - 显式标注是否触及合规红线
+  specs:
+    - 使用 "The system SHALL ..." 规约式语句
+    - 每条 Requirement 至少包含 1 个 Scenario（GIVEN/WHEN/THEN）
+    - 涉及个人数据的需求必须显式声明采集边界
+  design:
+    - 必须包含 API 摘要、数据模型、关键时序
+    - 必须说明双端差异（mp vs h5）的条件编译点
+  tasks:
+    - 任务粒度 ≤ 4 小时
+    - 每个任务标注归属（backend / frontend / both / docs）

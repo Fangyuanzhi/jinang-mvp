@@ -1,0 +1,17 @@
+package handler
+
+import (
+	"github.com/redis/go-redis/v9"
+	"go.uber.org/zap"
+	"gorm.io/gorm"
+
+	"github.com/jinang/mvp-backend/internal/config"
+)
+
+// Deps bundles the shared dependencies passed to every handler.
+type Deps struct {
+	DB  *gorm.DB
+	RDB *redis.Client
+	Cfg *config.Config
+	Log *zap.Logger
+}

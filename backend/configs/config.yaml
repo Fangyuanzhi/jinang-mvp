@@ -1,0 +1,53 @@
+# Jinang MVP backend configuration
+app:
+  name: jinang-mvp-backend
+  env: dev            # dev | test | prod
+  port: 8080
+  jwt_secret: "change-me-in-production"
+  jwt_ttl_hours: 168  # 7 days
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  username: root
+  password: ""
+  database: jinang
+  charset: utf8mb4
+  max_idle_conns: 10
+  max_open_conns: 100
+
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: ""
+  db: 0
+
+wechat:
+  # MiniProgram
+  mp_app_id: ""
+  mp_app_secret: ""
+  # Open Platform (for H5 scan login)
+  op_app_id: ""
+  op_app_secret: ""
+
+sms:
+  provider: aliyun    # aliyun | tencent
+  access_key_id: ""
+  access_key_secret: ""
+  sign_name: ""
+  template_code: ""
+  code_ttl_minutes: 5
+  code_send_interval_seconds: 60
+
+oss:
+  provider: aliyun
+  endpoint: ""
+  bucket: ""
+  access_key_id: ""
+  access_key_secret: ""
+
+# Special pouch (专项锦囊) quota
+pouch:
+  new_user_free_quota: 3
+  invite_reward_quota: 2
+  ad_reward_quota: 1

@@ -1,0 +1,11 @@
+.env
+*.local
+.DS_Store
+.idea/
+.vscode/
+backend/tmp/
+backend/bin/
+backend/configs/config.local.yaml
+frontend/node_modules/
+frontend/dist/
+frontend/unpackage/
