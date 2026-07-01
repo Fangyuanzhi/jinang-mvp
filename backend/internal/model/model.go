@@ -55,15 +55,31 @@ type CalendarNode struct {
 // Pouch is a generated "锦囊".
 type Pouch struct {
 	BaseModel
-	UserID    uint       `gorm:"index" json:"user_id"`
-	Kind      string     `gorm:"size:16;index" json:"kind"` // daily | node | special
-	Rarity    string     `gorm:"size:16" json:"rarity"`     // normal | rare | limited
-	SourceID  string     `gorm:"size:64" json:"source_id"`  // template id or node id
-	Title     string     `gorm:"size:128" json:"title"`
-	Content   string     `gorm:"type:longtext" json:"content"` // structured JSON string
-	Status    string     `gorm:"size:16;index" json:"status"`  // pending | opened | archived
-	OpenedAt  *time.Time `json:"opened_at"`
-	ExpiresAt *time.Time `json:"expires_at"`
+	UserID     uint       `gorm:"index:idx_pouch_user_kind;index:idx_pouch_user_status" json:"user_id"`
+	Kind       string     `gorm:"size:16;index:idx_pouch_user_kind" json:"kind"` // daily | node | special
+	Rarity     string     `gorm:"size:16" json:"rarity"`                         // normal | rare | limited
+	SourceID   string     `gorm:"size:64" json:"source_id"`                     // template id or node id
+	Title      string     `gorm:"size:128" json:"title"`
+	Content    string     `gorm:"type:longtext" json:"content"` // structured JSON string
+	Status     string     `gorm:"size:16;index:idx_pouch_user_status;index:idx_pouch_status_date" json:"status"` // pending | opened | archived
+	OpenedAt   *time.Time `json:"opened_at"`
+	ExpiresAt  *time.Time `json:"expires_at"`
+	ForDate    string     `gorm:"size:16;index:idx_pouch_status_date" json:"for_date"` // YYYY-MM-DD, for daily pouch
+	ShareToken string     `gorm:"size:64;index" json:"-"` // for reopening opened pouch
+}
+
+// PouchTemplate is the content pool for pouch generation.
+type PouchTemplate struct {
+	BaseModel
+	Kind       string `gorm:"size:16;index:idx_tpl_kind_tags" json:"kind"`     // daily | special
+	Rarity     string `gorm:"size:16" json:"rarity"`                             // normal | rare | limited
+	Title      string `gorm:"size:128" json:"title"`
+	Content    string `gorm:"type:longtext" json:"content"`                      // structured JSON: {core:[], tips:[], egg:{}}
+	Tags       string `gorm:"size:256;index:idx_tpl_kind_tags" json:"tags"`      // csv for filtering
+	ValidFrom  string `gorm:"size:16;index" json:"valid_from"`                   // YYYY-MM-DD
+	ValidTo    string `gorm:"size:16;index" json:"valid_to"`                     // YYYY-MM-DD
+	UsageCount int    `gorm:"default:0" json:"usage_count"`                      // for rotation analytics
+	MaxUsage   int    `gorm:"default:0" json:"max_usage"`                        // 0 = unlimited
 }
 
 // ShareLog records share / invite events for analytics & reward.

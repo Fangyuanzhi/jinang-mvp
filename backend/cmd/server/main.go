@@ -19,6 +19,7 @@ import (
 	"github.com/jinang/mvp-backend/internal/service/auth"
 	"github.com/jinang/mvp-backend/internal/service/contact"
 	"github.com/jinang/mvp-backend/internal/service/node"
+	"github.com/jinang/mvp-backend/internal/service/pouch"
 	"github.com/jinang/mvp-backend/internal/store"
 	"github.com/jinang/mvp-backend/pkg/logger"
 )
@@ -58,6 +59,10 @@ func main() {
 	nodeSvc := node.New(db, bus)
 	handler.NewNodePouchSubscriber(db, &handler.ZapLoggerAdapter{Logger: log}).Register(bus)
 
+	// Pouch subsystem.
+	pouchSvc := pouch.NewService(db, rdb)
+	dailyGen := pouch.NewDailyGenerator(db, rdb, log)
+
 	gin.SetMode(cfg.App.GinMode())
 	engine := gin.New()
 	engine.Use(
@@ -67,10 +72,13 @@ func main() {
 		middleware.AccessLog(log),
 	)
 
-	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc}
+	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc, Pouch: pouchSvc}
 	router.Register(engine, deps)
 
-	// TODO(startup): start cron scheduler (node trigger / daily pouch refresh).
+	// Internal cron endpoints (protected by simple auth or internal network).
+	cronHandler := handler.NewDailyCronHandler(dailyGen)
+	cronGroup := engine.Group("/_internal")
+	cronHandler.RegisterCron(cronGroup)
 
 	srv := &http.Server{
 		Addr:    ":" + cfg.App.Port,

@@ -35,4 +35,9 @@ func Register(r *gin.Engine, d *handler.Deps) {
 	if d.Node != nil {
 		handler.NewNodeHandler(d.Node).Register(protected)
 	}
+
+	// Pouch endpoints (all protected).
+	if d.Pouch != nil {
+		handler.NewPouchHandler(d.Pouch).Register(protected)
+	}
 }

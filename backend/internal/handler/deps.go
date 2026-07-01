@@ -9,6 +9,7 @@ import (
 	"github.com/jinang/mvp-backend/internal/service/auth"
 	"github.com/jinang/mvp-backend/internal/service/contact"
 	"github.com/jinang/mvp-backend/internal/service/node"
+	"github.com/jinang/mvp-backend/internal/service/pouch"
 )
 
 // Deps bundles the shared dependencies passed to every handler.
@@ -21,4 +22,5 @@ type Deps struct {
 	JWT     auth.JWTService
 	Contact *contact.Service
 	Node    *node.Service
+	Pouch   *pouch.Service
 }
