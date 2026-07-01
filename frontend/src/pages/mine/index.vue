@@ -12,6 +12,10 @@ function goLogin() {
   uni.navigateTo({ url: '/pages/login/index' })
 }
 
+function goContacts() {
+  uni.navigateTo({ url: '/pages/contacts/index' })
+}
+
 async function logout() {
   try {
     await http.post('/auth/logout', {})
@@ -34,6 +38,7 @@ function onBound(p: UserProfile) {
     <view v-if="!user.isLoggedIn" class="card">
       <text>未登录</text>
       <button class="primary" @tap="goLogin">去登录</button>
+      <button class="ghost" @tap="goContacts">先添加联系人（绑定后同步）</button>
     </view>
 
     <!-- Logged in -->
@@ -44,6 +49,7 @@ function onBound(p: UserProfile) {
       <view class="row"><text>邀请码</text><text>{{ user.profile?.invite_code }}</text></view>
       <view class="row"><text>专项配额</text><text>{{ user.profile?.free_quota }}</text></view>
 
+      <button class="ghost" @tap="goContacts">联系人管理</button>
       <button v-if="!user.isPhoneBound" class="primary" @tap="showBind = true">绑定手机号</button>
       <button class="ghost" @tap="logout">退出登录</button>
     </view>

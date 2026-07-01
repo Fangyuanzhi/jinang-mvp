@@ -29,16 +29,16 @@ type User struct {
 // Contact is a manually entered person.
 type Contact struct {
 	BaseModel
-	UserID       uint   `gorm:"index" json:"user_id"`
-	Name         string `gorm:"size:32" json:"name"`
-	Relation     string `gorm:"size:16" json:"relation"`
-	BirthdayType string `gorm:"size:8" json:"birthday_type"` // solar | lunar
-	Birthday     string `gorm:"size:16" json:"birthday"`     // YYYY-MM-DD
-	Anniversary  string `gorm:"size:16" json:"anniversary"`
-	Tags         string `gorm:"size:256" json:"tags"` // csv
-	BudgetMin    int    `json:"budget_min"`
-	BudgetMax    int    `json:"budget_max"`
-	NotifyEnabled bool  `gorm:"default:true" json:"notify_enabled"`
+	UserID        uint   `gorm:"uniqueIndex:uniq_user_name_birthday;size:64" json:"user_id"`
+	Name          string `gorm:"size:32;uniqueIndex:uniq_user_name_birthday" json:"name"`
+	Relation      string `gorm:"size:16" json:"relation"`
+	BirthdayType  string `gorm:"size:8" json:"birthday_type"`                       // solar | lunar
+	Birthday      string `gorm:"size:16;uniqueIndex:uniq_user_name_birthday" json:"birthday"` // YYYY-MM-DD (solar)
+	Anniversary   string `gorm:"size:16" json:"anniversary"`
+	Tags          string `gorm:"size:256" json:"tags"` // csv
+	BudgetMin     int    `json:"budget_min"`
+	BudgetMax     int    `json:"budget_max"`
+	NotifyEnabled bool   `gorm:"default:true" json:"notify_enabled"`
 }
 
 // CalendarNode is a system or user node on the calendar.

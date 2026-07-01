@@ -25,4 +25,9 @@ func Register(r *gin.Engine, d *handler.Deps) {
 		ah := handler.NewAuthHandler(d.AuthSvc, d.JWT)
 		ah.Register(api, protected)
 	}
+
+	// Contact endpoints (all protected).
+	if d.Contact != nil {
+		handler.NewContactHandler(d.Contact).Register(protected)
+	}
 }
