@@ -1,10 +1,12 @@
 package main
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/jinang/mvp-backend/internal/config"
 	"github.com/jinang/mvp-backend/internal/model"
+	"github.com/jinang/mvp-backend/internal/service/node"
 	"github.com/jinang/mvp-backend/internal/store"
 )
 
@@ -28,5 +30,11 @@ func main() {
 	); err != nil {
 		panic(err)
 	}
-	fmt.Println("migrate done")
+
+	// Seed system calendar nodes (holidays, solar terms, finance events).
+	svc := node.New(db, nil)
+	if err := svc.SeedSystemNodes(context.Background(), 2026); err != nil {
+		panic(err)
+	}
+	fmt.Println("migrate done + nodes seeded")
 }

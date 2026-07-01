@@ -44,10 +44,10 @@ type Contact struct {
 // CalendarNode is a system or user node on the calendar.
 type CalendarNode struct {
 	BaseModel
-	UserID   uint   `gorm:"index" json:"user_id"`      // 0 for system node
-	Type     string `gorm:"size:16;index" json:"type"` // holiday | solar_term | finance | birthday | custom
+	UserID   uint   `gorm:"index:idx_node_user_type;index:idx_node_date" json:"user_id"`      // 0 for system node
+	Type     string `gorm:"size:16;index:idx_node_user_type;index:idx_node_type_date" json:"type"` // holiday | solar_term | finance | birthday | anniversary | exam | business | travel | custom
 	Title    string `gorm:"size:64" json:"title"`
-	NodeDate string `gorm:"size:16;index" json:"node_date"` // YYYY-MM-DD
+	NodeDate string `gorm:"size:16;index:idx_node_date;index:idx_node_type_date" json:"node_date"` // YYYY-MM-DD
 	Lunar    bool   `json:"lunar"`
 	LeadDays int    `json:"lead_days"` // remind N days ahead
 }

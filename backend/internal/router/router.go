@@ -30,4 +30,9 @@ func Register(r *gin.Engine, d *handler.Deps) {
 	if d.Contact != nil {
 		handler.NewContactHandler(d.Contact).Register(protected)
 	}
+
+	// Calendar node endpoints (all protected).
+	if d.Node != nil {
+		handler.NewNodeHandler(d.Node).Register(protected)
+	}
 }

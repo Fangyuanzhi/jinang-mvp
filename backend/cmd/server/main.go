@@ -18,6 +18,7 @@ import (
 	"github.com/jinang/mvp-backend/internal/router"
 	"github.com/jinang/mvp-backend/internal/service/auth"
 	"github.com/jinang/mvp-backend/internal/service/contact"
+	"github.com/jinang/mvp-backend/internal/service/node"
 	"github.com/jinang/mvp-backend/internal/store"
 	"github.com/jinang/mvp-backend/pkg/logger"
 )
@@ -53,6 +54,10 @@ func main() {
 	contactSvc := contact.New(db, bus)
 	contact.RegisterPouchOnContactCreated(bus, db, log)
 
+	// Calendar node subsystem.
+	nodeSvc := node.New(db, bus)
+	handler.NewNodePouchSubscriber(db, &handler.ZapLoggerAdapter{Logger: log}).Register(bus)
+
 	gin.SetMode(cfg.App.GinMode())
 	engine := gin.New()
 	engine.Use(
@@ -62,7 +67,7 @@ func main() {
 		middleware.AccessLog(log),
 	)
 
-	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc}
+	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc}
 	router.Register(engine, deps)
 
 	// TODO(startup): start cron scheduler (node trigger / daily pouch refresh).
