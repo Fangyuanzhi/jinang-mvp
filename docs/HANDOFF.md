@@ -28,13 +28,13 @@
 | 05 | add-daily-pouch | ✅ 11/11 | 已归档 `2026-07-01-add-daily-pouch` |
 | 06 | add-special-pouch | ✅ 12/12 | 已归档 `2026-07-01-add-special-pouch` |
 | 07 | add-unboxing-interaction | ✅ 11/11 | 已归档 `2026-07-01-add-unboxing-interaction` |
-| 08 | add-share-referral | 0/14 待做 | — |
+| 08 | add-share-referral | ✅ 14/14 | 已归档 `2026-07-01-add-share-referral` |
 | 09 | add-user-center | 0/14 待做 | — |
 | 10 | add-compliance-tracking | 0/14 待做 | — |
 
-`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`、`pouch-daily`、`pouch-special`、`unboxing`。剩余 3 个 change 全部 `openspec validate` 通过。
+`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`、`pouch-daily`、`pouch-special`、`unboxing`、`share-referral`。剩余 2 个 change 全部 `openspec validate` 通过。
 
-**下一步**：08/09（可并行）→ 10。
+**下一步**：09（用户中心）→ 10。
 
 ## 4. 本地环境（关键，非默认配置）
 
@@ -118,6 +118,7 @@ nohup npm run dev:h5 > /tmp/jinang-frontend.log 2>&1 &
 - `pages/index/index.vue` — 首页日常锦囊卡片（pending/opened/分享解锁）
 - `pages/special/create.vue` — 专项锦囊生成（场景选择/参数表单/配额弹层）
 - `pages/unbox/index.vue` — 拆锦囊动画页（绳结/卷轴/内容逐行呈现，1.5-2s，跳过按钮，低端机降级）
+- `pages/invite/index.vue` — 邀请好友页（邀请统计/链接复制/分享/邀请记录）
 - `components/{PrivacyPopup,BindPhonePopup,QuickAddGuide}.vue`
 - `stores/user.ts` — token/profile 持久化 + fetchMe
 - `utils/http.ts` — 封装 + 401 自动登出 + ApiError
