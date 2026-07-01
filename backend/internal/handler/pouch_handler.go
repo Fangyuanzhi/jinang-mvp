@@ -23,6 +23,7 @@ func NewPouchHandler(svc *pouch.Service, special *pouch.SpecialGenerator) *Pouch
 
 // Register mounts pouch routes on a protected group.
 func (h *PouchHandler) Register(g gin.IRouter) {
+	g.GET("/pouch/:id", h.GetPouch)
 	g.GET("/pouch/daily", h.GetDaily)
 	g.POST("/pouch/:id/open", h.Open)
 	g.POST("/pouch/:id/reopen", h.Reopen)
@@ -33,6 +34,39 @@ func (h *PouchHandler) Register(g gin.IRouter) {
 	g.POST("/pouch/special/generate", h.GenerateSpecial)
 	g.GET("/pouch/special/quota", h.GetQuota)
 	g.POST("/pouch/special/quota/ad", h.RewardQuotaFromAd)
+}
+
+func (h *PouchHandler) GetPouch(c *gin.Context) {
+	uid := middleware.UIDFrom(c)
+	id, ok := parsePouchID(c)
+	if !ok {
+		Fail(c, 4001, "invalid id")
+		return
+	}
+
+	p, err := h.svc.Get(c.Request.Context(), uid, id)
+	if err != nil {
+		if err == pouch.ErrNotFound {
+			Fail(c, 4040, "锦囊不存在")
+			return
+		}
+		Fail(c, 5000, err.Error())
+		return
+	}
+
+	content, _ := pouch.ParseContent(p.Content)
+	OK(c, gin.H{
+		"pouch": map[string]interface{}{
+			"id":        p.ID,
+			"title":     p.Title,
+			"kind":      p.Kind,
+			"rarity":    p.Rarity,
+			"status":    p.Status,
+			"content":   content,
+			"for_date":  p.ForDate,
+			"opened_at": p.OpenedAt,
+		},
+	})
 }
 
 func (h *PouchHandler) GetDaily(c *gin.Context) {

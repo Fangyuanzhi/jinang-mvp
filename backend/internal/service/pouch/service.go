@@ -61,6 +61,20 @@ func NewService(db *gorm.DB, rdb *redis.Client) *Service {
 	return &Service{db: db, rdb: rdb}
 }
 
+// Get returns a pouch by ID for a user (used by unboxing page).
+func (s *Service) Get(ctx context.Context, uid, id uint) (*model.Pouch, error) {
+	var p model.Pouch
+	if err := s.db.WithContext(ctx).
+		Where("id = ? AND user_id = ?", id, uid).
+		First(&p).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
+	return &p, nil
+}
+
 // GetDaily returns the user's daily pouch for today (pending or opened).
 func (s *Service) GetDaily(ctx context.Context, uid uint, today string) (*model.Pouch, error) {
 	var p model.Pouch
