@@ -14,7 +14,7 @@ type BaseModel struct {
 // User is the unified account entity (WeChat OpenID + phone).
 type User struct {
 	BaseModel
-	Phone      string `gorm:"uniqueIndex;size:20" json:"phone"`
+	Phone      *string `gorm:"uniqueIndex;size:20" json:"phone"`
 	WxOpenID   string `gorm:"index;size:64" json:"wx_open_id"`
 	WxUnionID  string `gorm:"index;size:64" json:"wx_union_id"`
 	Nickname   string `gorm:"size:64" json:"nickname"`
@@ -29,16 +29,16 @@ type User struct {
 // Contact is a manually entered person.
 type Contact struct {
 	BaseModel
-	UserID        uint   `gorm:"index" json:"user_id"`
-	Name          string `gorm:"size:32" json:"name"`
-	Relation      string `gorm:"size:16" json:"relation"`
-	BirthdayType  string `gorm:"size:8" json:"birthday_type"` // solar | lunar
-	Birthday      string `gorm:"size:16" json:"birthday"`     // YYYY-MM-DD
-	Anniversary   string `gorm:"size:16" json:"anniversary"`
-	Tags          string `gorm:"size:256" json:"tags"` // csv
-	BudgetMin     int    `json:"budget_min"`
-	BudgetMax     int    `json:"budget_max"`
-	NotifyEnabled bool   `gorm:"default:true" json:"notify_enabled"`
+	UserID       uint   `gorm:"index" json:"user_id"`
+	Name         string `gorm:"size:32" json:"name"`
+	Relation     string `gorm:"size:16" json:"relation"`
+	BirthdayType string `gorm:"size:8" json:"birthday_type"` // solar | lunar
+	Birthday     string `gorm:"size:16" json:"birthday"`     // YYYY-MM-DD
+	Anniversary  string `gorm:"size:16" json:"anniversary"`
+	Tags         string `gorm:"size:256" json:"tags"` // csv
+	BudgetMin    int    `json:"budget_min"`
+	BudgetMax    int    `json:"budget_max"`
+	NotifyEnabled bool  `gorm:"default:true" json:"notify_enabled"`
 }
 
 // CalendarNode is a system or user node on the calendar.

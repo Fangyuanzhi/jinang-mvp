@@ -1,0 +1,26 @@
+# Tasks: add-project-skeleton
+
+- [x] 1.1 (backend) 初始化 `go.mod`，添加 gin/gorm/mysql/redis/zap/yaml/jwt/cron 依赖
+- [x] 1.2 (backend) 实现 `internal/config`，加载 `configs/config.yaml`
+- [x] 1.3 (backend) 实现 `internal/store`（MySQL + Redis 连接）
+- [x] 1.4 (backend) 实现 `pkg/logger`（zap 包装）
+- [x] 1.5 (backend) 实现 `internal/middleware`（RequestID/Recovery/CORS/AccessLog）
+- [x] 1.6 (backend) 实现 `internal/handler`（healthz/ready + 响应包络）
+- [x] 1.7 (backend) 实现 `internal/router` 装配
+- [x] 1.8 (backend) 实现 `cmd/server/main.go` 优雅启停
+- [x] 1.9 (backend) 实现 `cmd/migrate/main.go` AutoMigrate
+- [x] 1.10 (backend) 编写 `scripts/run.sh` / `scripts/migrate.sh`
+- [x] 2.1 (frontend) 初始化 `package.json`（uni-app + Vue3 + Pinia + TS）
+- [x] 2.2 (frontend) 配置 `vite.config.ts`、`tsconfig.json`
+- [x] 2.3 (frontend) 编写 `manifest.json`、`pages.json`（含 TabBar）
+- [x] 2.4 (frontend) 编写 `main.ts`、`App.vue`
+- [x] 2.5 (frontend) 编写 7 个空页面（首页/日历/我的/拆锦囊/登录/联系人/专属）
+- [x] 2.6 (frontend) 封装 `utils/http.ts`、`stores/user.ts`
+- [x] 3.1 (docs) 编写根 README 与环境搭建步骤
+- [x] 3.2 (docs) 编写 `.gitignore`
+- [x] 4.1 (both) 本地起 MySQL+Redis，跑通 migrate + server + frontend dev:h5
+  - MySQL 8 已装并配置：仅绑 127.0.0.1，SQL 端口 13306 / X 端口 13360；应用用户 `jinang`；库 `jinang`（utf8mb4）。Redis 7 已就绪。
+  - `cmd/migrate` 成功建 5 张表（users / contacts / calendar_nodes / pouches / share_logs）。
+  - `cmd/server` 监听 :18080，`/healthz`→200 `{"status":"ok"}`，`/ready`→200 `{"status":"ready"}`，`X-Request-Id` 复用/生成两种场景符合 spec。
+  - 前端 `npm install` 完成（804 包），`npm run dev:h5` 监听 :5173，`/` 与 `/pages/index/index` 均返回 200；`vue-tsc --noEmit` 通过。
+  - 配套改动：`backend/configs/config.yaml`（端口 13306、用户 jinang、server 18080）；`frontend/vite.config.ts`（proxy → 18080）；新增 `frontend/index.html`、`frontend/src/vite-env.d.ts`、`backend/pkg/reserved/reserved.go`、`scripts/setup-mysql.sh`。

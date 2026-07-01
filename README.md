@@ -102,8 +102,10 @@ go mod tidy
 # 5) 启动服务
 ./scripts/run.sh
 # 或：go run ./cmd/server
-# 默认监听 :8080，健康检查 http://localhost:8080/healthz
+# 默认监听 :18080，健康检查 http://localhost:18080/healthz
 ```
+
+> 本地 MySQL 由根目录 `scripts/setup-mysql.sh` 一键部署：仅绑 127.0.0.1、SQL 端口 13306、X 端口 13360、应用用户 `jinang`、库 `jinang`（utf8mb4）。`configs/config.yaml` 已指向该端口。
 
 ### 4. 前端启动
 
@@ -117,7 +119,7 @@ npm install        # 或 pnpm install
 cp .env.example .env     # 按需修改 VITE_API_BASE
 
 # 3a) H5 开发
-npm run dev:h5           # 浏览器访问 http://localhost:5173
+npm run dev:h5           # 浏览器访问 http://localhost:5173（vite proxy /api → :18080）
 
 # 3b) 微信小程序开发
 npm run dev:mp-weixin    # 产物在 dist/dev/mp-weixin
@@ -144,9 +146,9 @@ CLI 也支持：`openspec list`、`openspec validate`、`openspec archive <id>`�
 
 | ID | Change | 状态 |
 |---|---|---|
-| 01 | `add-project-skeleton` | proposed |
-| 02 | `add-account-system` | proposed |
-| 03 | `add-contact-management` | proposed |
+| 01 | `add-project-skeleton` | ✅ done/archived |
+| 02 | `add-account-system` | ✅ done/archived |
+| 03 | `add-contact-management` | ✅ done |
 | 04 | `add-calendar-nodes` | proposed |
 | 05 | `add-daily-pouch` | proposed |
 | 06 | `add-special-pouch` | proposed |
@@ -155,7 +157,7 @@ CLI 也支持：`openspec list`、`openspec validate`、`openspec archive <id>`�
 | 09 | `add-user-center` | proposed |
 | 10 | `add-compliance-tracking` | proposed |
 
-落地顺序：01 → 02 → 03/04 → 05/06 → 07 → 08 → 09 → 10。
+落地顺序：01 → 02 → 03/04 → 05/06 → 07 → 08 → 09 → 10。当前进度与交接信息见 `docs/HANDOFF.md`。
 
 ## Git 流程
 

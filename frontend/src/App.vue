@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import { onLaunch, onShow } from '@dcloudio/uni-app'
+import { useUserStore } from '@/stores/user'
+
+const user = useUserStore()
 
 onLaunch(() => {
-  // TODO(app): show privacy popup on first launch; init analytics.
+  // If already logged in, refresh profile in the background.
+  if (user.isLoggedIn) {
+    user.fetchMe().catch(() => user.clear())
+  }
 })
 onShow(() => {})
 </script>

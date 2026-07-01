@@ -9,7 +9,11 @@
     "sourceMap": true,
     "esModuleInterop": true,
     "lib": ["ESNext", "DOM"],
-    "types": ["@dcloudio/types"]
+    "types": ["@dcloudio/types", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
 }

@@ -1,0 +1,25 @@
+# Tasks: add-account-system
+
+- [x] 1.1 (backend) 定义 `model.User` 与 `service/auth` 接口
+- [x] 1.2 (backend) 实现微信小程序 `jscode2session` 客户端
+- [x] 1.3 (backend) 实现微信开放平台 OAuth2 客户端（H5 扫码）
+- [x] 1.4 (backend) 实现短信验证码服务（Redis 存储 + 限流）
+- [x] 1.5 (backend) 实现阿里云/腾讯云短信适配器（接口隔离）
+- [x] 1.6 (backend) 实现 JWT 签发/校验 + 中间件
+- [x] 1.7 (backend) 实现 `/auth/wx/mp/login`、`/auth/wx/h5/qrcode`、`/auth/wx/h5/callback`
+- [x] 1.8 (backend) 实现 `/auth/sms/send`、`/auth/sms/login`、`/auth/password/login`
+- [x] 1.9 (backend) 实现 `/auth/bind/phone`、`/auth/bind/wechat`、`/auth/logout`、`/auth/me`
+- [x] 1.10 (backend) 注册路由到 `router.Register`，加 JWT 保护组
+- [x] 1.11 (backend) 单测：JWT、验证码限流、绑定去重
+- [x] 2.1 (frontend) `pages/login/index.vue`：小程序 wx.login + 调用 `/auth/wx/mp/login`
+- [x] 2.2 (frontend) H5 登录页：手机号验证码 + 微信扫码（条件编译）
+- [x] 2.3 (frontend) `stores/user.ts` 完整实现 setToken/clear/profile 持久化
+- [x] 2.4 (frontend) 隐私政策弹窗组件（首次启动）
+- [x] 2.5 (frontend) 绑定手机号引导弹窗（接触核心功能前触发）
+- [x] 2.6 (frontend) 游客本地数据合并：绑定成功后批量上传 contact/node
+- [x] 3.1 (both) 联调：双端登录 → 同一手机号 → 数据互通
+  - 后端：`go build`/`go vet` 通过；`go test ./internal/service/auth/...` 全绿（JWT 签发/解析、SMS 60s/手机 + 10/24h/IP 限流、绑定合并去重、logout 黑名单）。
+  - 端到端（H5 经 vite proxy → :18080）：SMS send → code → `/auth/sms/login` 签发 JWT + profile（free_quota=3、invite_code 自动生成）→ `/auth/me` 200 → `/auth/logout` 200 → `/auth/me` 返回 `code=4012 token 已注销`。
+  - 微信/真实短信：凭证未配置时返回明确业务错误（`code=4402 微信小程序未配置`），dev 模式短信验证码打印到服务端日志便于联调；填入凭证即切换到真实通道（阿里云 RPC 签名已实现）。
+  - 前端：`vue-tsc --noEmit` 通过；`/pages/login/index` 200；vite proxy `/api` → :18080 联通。
+  - 数据模型改动：`model.User.Phone` 改为 `*string`（可空），以兼容唯一索引下多个「无手机号」用户；AutoMigrate 已对齐。

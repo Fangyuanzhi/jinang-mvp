@@ -15,6 +15,7 @@ import (
 	"github.com/jinang/mvp-backend/internal/handler"
 	"github.com/jinang/mvp-backend/internal/middleware"
 	"github.com/jinang/mvp-backend/internal/router"
+	"github.com/jinang/mvp-backend/internal/service/auth"
 	"github.com/jinang/mvp-backend/internal/store"
 	"github.com/jinang/mvp-backend/pkg/logger"
 )
@@ -37,6 +38,14 @@ func main() {
 	}
 	rdb := store.NewRedis(cfg.Redis)
 
+	// Account subsystem.
+	jwtSvc := auth.NewJWTService(cfg.App)
+	wxMP := auth.NewWeChatMPClient(cfg.Wechat)
+	wxH5 := auth.NewWeChatH5Client(cfg.Wechat)
+	smsProvider := auth.NewSMSProvider(cfg.SMS)
+	smsCode := auth.NewSMSCodeService(rdb, smsProvider, cfg.SMS)
+	authSvc := auth.New(db, rdb, jwtSvc, wxMP, wxH5, smsCode, cfg, log)
+
 	gin.SetMode(cfg.App.GinMode())
 	engine := gin.New()
 	engine.Use(
@@ -46,7 +55,7 @@ func main() {
 		middleware.AccessLog(log),
 	)
 
-	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log}
+	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc}
 	router.Register(engine, deps)
 
 	// TODO(startup): start cron scheduler (node trigger / daily pouch refresh).

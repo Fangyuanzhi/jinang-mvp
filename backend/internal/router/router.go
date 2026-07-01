@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/jinang/mvp-backend/internal/handler"
+	"github.com/jinang/mvp-backend/internal/middleware"
 )
 
 // Register wires every route group onto the engine.
@@ -12,8 +13,16 @@ func Register(r *gin.Engine, d *handler.Deps) {
 	r.GET("/ready", handler.Ready(d))
 
 	api := r.Group("/api/v1")
-	{
-		// TODO(routes): auth, contacts, calendar, pouch, share, user-center.
-		_ = api
+
+	// Protected sub-tree: requires a valid JWT.
+	protected := api.Group("")
+	if d.JWT != nil && d.AuthSvc != nil {
+		protected.Use(middleware.JWT(d.JWT.Parse, d.AuthSvc.IsRevoked))
+	}
+
+	// Auth endpoints (public login + protected bind/session).
+	if d.AuthSvc != nil {
+		ah := handler.NewAuthHandler(d.AuthSvc, d.JWT)
+		ah.Register(api, protected)
 	}
 }

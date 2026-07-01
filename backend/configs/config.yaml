@@ -2,15 +2,15 @@
 app:
   name: jinang-mvp-backend
   env: dev            # dev | test | prod
-  port: 8080
+  port: 18080
   jwt_secret: "change-me-in-production"
   jwt_ttl_hours: 168  # 7 days
 
 mysql:
   host: 127.0.0.1
-  port: 3306
-  username: root
-  password: ""
+  port: 13306
+  username: jinang
+  password: "jinang_dev_pwd"
   database: jinang
   charset: utf8mb4
   max_idle_conns: 10
