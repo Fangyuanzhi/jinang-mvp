@@ -85,9 +85,28 @@ type PouchTemplate struct {
 // ShareLog records share / invite events for analytics & reward.
 type ShareLog struct {
 	BaseModel
-	UserID    uint   `gorm:"index" json:"user_id"`
-	Kind      string `gorm:"size:16" json:"kind"`    // pouch | invite | poster
-	Channel   string `gorm:"size:16" json:"channel"` // mp | h5
-	TargetID  string `gorm:"size:64" json:"target_id"`
-	InviteeID string `gorm:"size:64" json:"invitee_id"`
+	UserID     uint   `gorm:"index:idx_share_user_kind;index:idx_share_user_target" json:"user_id"`
+	Kind       string `gorm:"size:16;index:idx_share_user_kind;index:idx_share_kind_target" json:"kind"`       // pouch | invite | poster | invite_reward | duo_pouch
+	Channel    string `gorm:"size:16;index" json:"channel"`                                                          // mp | h5
+	TargetID   string `gorm:"size:64;index:idx_share_user_target;index:idx_share_kind_target" json:"target_id"` // pouch_id | invite_code | duo_pouch_id
+	InviteeID  uint   `gorm:"index:idx_share_invitee;index:idx_share_user_target" json:"invitee_id"`             // invited user id (for invite)
+	InviteeIP  string `gorm:"size:64" json:"invitee_ip,omitempty"`                                                  // for anti-fraud
+	DeviceHash string `gorm:"size:64;index:idx_share_device_date" json:"device_hash,omitempty"`                  // device fingerprint for anti-fraud
+	Rewarded   bool   `gorm:"default:false" json:"rewarded"`                                                         // whether reward has been given
+	RewardType string `gorm:"size:16" json:"reward_type,omitempty"`                                                  // quota | duo_slot
+}
+
+// DuoPouch represents a two-person pouch for special events.
+type DuoPouch struct {
+	BaseModel
+	EventID   string `gorm:"size:32;index:idx_duo_event" json:"event_id"`     // e.g., "valentine_2026"
+	Title     string `gorm:"size:128" json:"title"`
+	TemplateID uint   `gorm:"index" json:"template_id"`                       // PouchTemplate ID
+	UserA     uint   `gorm:"index:idx_duo_user" json:"user_a"`               // inviter
+	UserB     uint   `gorm:"index:idx_duo_user" json:"user_b"`               // invitee (0 if not joined)
+	PouchAID  uint   `gorm:"index" json:"pouch_a_id"`                          // generated pouch for A
+	PouchBID  uint   `gorm:"index" json:"pouch_b_id,omitempty"`                // generated pouch for B (0 if not generated)
+	Status    string `gorm:"size:16;index" json:"status"`                      // pending | joined | opened | expired
+	JoinedAt  *time.Time `json:"joined_at,omitempty"`
+	ExpiredAt time.Time  `json:"expired_at"`                                      // event deadline
 }

@@ -29,6 +29,7 @@ func main() {
 		&model.Pouch{},
 		&model.PouchTemplate{},
 		&model.ShareLog{},
+		&model.DuoPouch{},
 	); err != nil {
 		panic(err)
 	}

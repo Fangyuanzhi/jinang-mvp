@@ -10,6 +10,7 @@ import (
 	"github.com/jinang/mvp-backend/internal/service/contact"
 	"github.com/jinang/mvp-backend/internal/service/node"
 	"github.com/jinang/mvp-backend/internal/service/pouch"
+	"github.com/jinang/mvp-backend/internal/service/share"
 )
 
 // Deps bundles the shared dependencies passed to every handler.
@@ -24,4 +25,5 @@ type Deps struct {
 	Node    *node.Service
 	Pouch   *pouch.Service
 	Special *pouch.SpecialGenerator
+	Share   *share.Service
 }

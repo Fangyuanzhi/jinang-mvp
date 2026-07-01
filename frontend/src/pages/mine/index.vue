@@ -16,6 +16,10 @@ function goContacts() {
   uni.navigateTo({ url: '/pages/contacts/index' })
 }
 
+function goInvite() {
+  uni.navigateTo({ url: '/pages/invite/index' })
+}
+
 async function logout() {
   try {
     await http.post('/auth/logout', {})
@@ -50,6 +54,7 @@ function onBound(p: UserProfile) {
       <view class="row"><text>专项配额</text><text>{{ user.profile?.free_quota }}</text></view>
 
       <button class="ghost" @tap="goContacts">联系人管理</button>
+      <button class="ghost" @tap="goInvite">邀请好友得奖励</button>
       <button v-if="!user.isPhoneBound" class="primary" @tap="showBind = true">绑定手机号</button>
       <button class="ghost" @tap="logout">退出登录</button>
     </view>

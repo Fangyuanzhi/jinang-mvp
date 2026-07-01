@@ -20,6 +20,7 @@ import (
 	"github.com/jinang/mvp-backend/internal/service/contact"
 	"github.com/jinang/mvp-backend/internal/service/node"
 	"github.com/jinang/mvp-backend/internal/service/pouch"
+	"github.com/jinang/mvp-backend/internal/service/share"
 	"github.com/jinang/mvp-backend/internal/store"
 	"github.com/jinang/mvp-backend/pkg/logger"
 )
@@ -64,6 +65,9 @@ func main() {
 	dailyGen := pouch.NewDailyGenerator(db, rdb, log)
 	specialGen := pouch.NewSpecialGenerator(db, rdb, log)
 
+	// Share subsystem (for invite/referral).
+	shareSvc := share.NewService(db, rdb, bus)
+
 	gin.SetMode(cfg.App.GinMode())
 	engine := gin.New()
 	engine.Use(
@@ -73,7 +77,7 @@ func main() {
 		middleware.AccessLog(log),
 	)
 
-	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc, Pouch: pouchSvc, Special: specialGen}
+	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc, Pouch: pouchSvc, Special: specialGen, Share: shareSvc}
 	router.Register(engine, deps)
 
 	// Internal cron endpoints (protected by simple auth or internal network).

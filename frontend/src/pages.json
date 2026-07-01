@@ -7,7 +7,8 @@
     { "path": "pages/login/index", "style": { "navigationBarTitleText": "登录" } },
     { "path": "pages/contacts/edit", "style": { "navigationBarTitleText": "联系人" } },
     { "path": "pages/contacts/index", "style": { "navigationBarTitleText": "联系人列表" } },
-    { "path": "pages/special/create", "style": { "navigationBarTitleText": "专属锦囊" } }
+    { "path": "pages/special/create", "style": { "navigationBarTitleText": "专属锦囊" } },
+    { "path": "pages/invite/index", "style": { "navigationBarTitleText": "我的邀请" } }
   ],
   "globalStyle": {
     "navigationBarTextStyle": "black",

@@ -40,4 +40,9 @@ func Register(r *gin.Engine, d *handler.Deps) {
 	if d.Pouch != nil {
 		handler.NewPouchHandler(d.Pouch, d.Special).Register(protected)
 	}
+
+	// Share endpoints (all protected).
+	if d.Share != nil {
+		handler.NewShareHandler(d.Share).Register(protected)
+	}
 }
