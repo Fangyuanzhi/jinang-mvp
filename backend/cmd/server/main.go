@@ -62,6 +62,7 @@ func main() {
 	// Pouch subsystem.
 	pouchSvc := pouch.NewService(db, rdb)
 	dailyGen := pouch.NewDailyGenerator(db, rdb, log)
+	specialGen := pouch.NewSpecialGenerator(db, rdb, log)
 
 	gin.SetMode(cfg.App.GinMode())
 	engine := gin.New()
@@ -72,7 +73,7 @@ func main() {
 		middleware.AccessLog(log),
 	)
 
-	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc, Pouch: pouchSvc}
+	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc, Pouch: pouchSvc, Special: specialGen}
 	router.Register(engine, deps)
 
 	// Internal cron endpoints (protected by simple auth or internal network).

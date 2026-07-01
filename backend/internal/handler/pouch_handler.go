@@ -12,12 +12,13 @@ import (
 
 // PouchHandler exposes /pouch/* endpoints.
 type PouchHandler struct {
-	svc *pouch.Service
+	svc      *pouch.Service
+	special  *pouch.SpecialGenerator
 }
 
 // NewPouchHandler builds a PouchHandler.
-func NewPouchHandler(svc *pouch.Service) *PouchHandler {
-	return &PouchHandler{svc: svc}
+func NewPouchHandler(svc *pouch.Service, special *pouch.SpecialGenerator) *PouchHandler {
+	return &PouchHandler{svc: svc, special: special}
 }
 
 // Register mounts pouch routes on a protected group.
@@ -26,6 +27,12 @@ func (h *PouchHandler) Register(g gin.IRouter) {
 	g.POST("/pouch/:id/open", h.Open)
 	g.POST("/pouch/:id/reopen", h.Reopen)
 	g.POST("/pouch/:id/share-token", h.GenerateShareToken)
+
+	// Special pouch endpoints
+	g.GET("/pouch/special/scenes", h.GetScenes)
+	g.POST("/pouch/special/generate", h.GenerateSpecial)
+	g.GET("/pouch/special/quota", h.GetQuota)
+	g.POST("/pouch/special/quota/ad", h.RewardQuotaFromAd)
 }
 
 func (h *PouchHandler) GetDaily(c *gin.Context) {
@@ -209,4 +216,111 @@ func (h *DailyCronHandler) SeedTemplates(c *gin.Context) {
 		return
 	}
 	OK(c, gin.H{"message": "templates seeded"})
+}
+
+// Special pouch handlers
+
+func (h *PouchHandler) GetScenes(c *gin.Context) {
+	if h.special == nil {
+		Fail(c, 5000, "special pouch not configured")
+		return
+	}
+	OK(c, gin.H{"scenes": h.special.GetScenes()})
+}
+
+func (h *PouchHandler) GenerateSpecial(c *gin.Context) {
+	if h.special == nil {
+		Fail(c, 5000, "special pouch not configured")
+		return
+	}
+
+	uid := middleware.UIDFrom(c)
+	var body struct {
+		Scene  string                 `json:"scene" binding:"required"`
+		Params map[string]interface{} `json:"params"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil {
+		Fail(c, 4001, "参数有误")
+		return
+	}
+
+	params := pouch.SceneParams{
+		Scene:  body.Scene,
+		Params: body.Params,
+	}
+
+	p, err := h.special.Generate(c.Request.Context(), uid, params)
+	if err != nil {
+		switch err {
+		case pouch.ErrNoQuota:
+			Fail(c, 4032, "配额不足，请通过分享或观看广告获取")
+		case pouch.ErrInvalidScene:
+			Fail(c, 4005, "无效场景")
+		default:
+			Fail(c, 5000, err.Error())
+		}
+		return
+	}
+
+	content, _ := pouch.ParseContent(p.Content)
+	OK(c, gin.H{
+		"pouch": gin.H{
+			"id":      p.ID,
+			"title":   p.Title,
+			"rarity":  p.Rarity,
+			"status":  p.Status,
+			"content": content,
+			"kind":    p.Kind,
+		},
+	})
+}
+
+func (h *PouchHandler) GetQuota(c *gin.Context) {
+	if h.special == nil {
+		Fail(c, 5000, "special pouch not configured")
+		return
+	}
+
+	uid := middleware.UIDFrom(c)
+	quota, err := h.special.GetQuota(c.Request.Context(), uid)
+	if err != nil {
+		Fail(c, 5000, err.Error())
+		return
+	}
+
+	// Get history from share log or separate table (simplified for MVP)
+	OK(c, gin.H{
+		"quota":    quota,
+		"history":  []interface{}{}, // TODO: implement quota history
+	})
+}
+
+func (h *PouchHandler) RewardQuotaFromAd(c *gin.Context) {
+	if h.special == nil {
+		Fail(c, 5000, "special pouch not configured")
+		return
+	}
+
+	uid := middleware.UIDFrom(c)
+	var body struct {
+		AdUnitID string `json:"ad_unit_id" binding:"required"`
+		TransID  string `json:"trans_id" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&body); err != nil {
+		Fail(c, 4001, "请提供广告单元ID和交易ID")
+		return
+	}
+
+	// Check trans_id uniqueness in Redis
+	if h.svc != nil {
+		// TODO: Check if trans_id already used via Redis
+	}
+
+	// Grant +1 quota
+	if err := h.special.RewardQuota(c.Request.Context(), uid, 1, "ad_watch"); err != nil {
+		Fail(c, 5000, err.Error())
+		return
+	}
+
+	OK(c, gin.H{"rewarded": true, "amount": 1})
 }

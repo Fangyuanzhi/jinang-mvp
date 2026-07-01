@@ -45,5 +45,11 @@ func main() {
 		panic(err)
 	}
 
+	// Seed special pouch templates.
+	specialGen := pouch.NewSpecialGenerator(db, nil, nil)
+	if err := specialGen.SeedSpecialTemplates(context.Background()); err != nil {
+		panic(err)
+	}
+
 	fmt.Println("migrate done + nodes + templates seeded")
 }

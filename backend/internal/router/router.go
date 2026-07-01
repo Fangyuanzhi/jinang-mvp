@@ -38,6 +38,6 @@ func Register(r *gin.Engine, d *handler.Deps) {
 
 	// Pouch endpoints (all protected).
 	if d.Pouch != nil {
-		handler.NewPouchHandler(d.Pouch).Register(protected)
+		handler.NewPouchHandler(d.Pouch, d.Special).Register(protected)
 	}
 }

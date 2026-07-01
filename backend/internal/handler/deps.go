@@ -23,4 +23,5 @@ type Deps struct {
 	Contact *contact.Service
 	Node    *node.Service
 	Pouch   *pouch.Service
+	Special *pouch.SpecialGenerator
 }
