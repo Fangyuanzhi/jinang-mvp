@@ -25,16 +25,16 @@
 | 02 | add-account-system | ✅ 18/18 | 已归档 `2026-07-01-add-account-system` |
 | 03 | add-contact-management | ✅ 12/12 | 已归档 `2026-07-01-add-contact-management` |
 | 04 | add-calendar-nodes | ✅ 12/12 | 已归档 `2026-07-01-add-calendar-nodes` |
-| 05 | add-daily-pouch | 0/11 待做 | — |
-| 06 | add-special-pouch | 0/12 待做 | — |
+| 05 | add-daily-pouch | ✅ 11/11 | 已归档 `2026-07-01-add-daily-pouch` |
+| 06 | add-special-pouch | ✅ 12/12 | 已归档 `2026-07-01-add-special-pouch` |
 | 07 | add-unboxing-interaction | 0/11 待做 | — |
 | 08 | add-share-referral | 0/14 待做 | — |
 | 09 | add-user-center | 0/14 待做 | — |
 | 10 | add-compliance-tracking | 0/14 待做 | — |
 
-`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`。剩余 6 个 change 全部 `openspec validate` 通过。
+`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`、`pouch-daily`、`pouch-special`。剩余 4 个 change 全部 `openspec validate` 通过。
 
-**下一步**：开 05 (add-daily-pouch) + 06 (add-special-pouch)（可并行）。
+**下一步**：07 (add-unboxing-interaction) → 08/09（可并行）→ 10。
 
 ## 4. 本地环境（关键，非默认配置）
 
@@ -102,8 +102,9 @@ nohup npm run dev:h5 > /tmp/jinang-frontend.log 2>&1 &
 - `internal/service/auth/` — 账号：`auth.go`(接口) `service.go`(实现) `jwt.go` `wechat_mp.go` `wechat_h5.go` `sms.go` `sms_provider.go` `sms_aliyun.go` `sms_tencent.go` `errors.go` + `*_test.go`
 - `internal/service/contact/` — 联系人：`service.go` `lunar.go` `pouch_on_created.go` + `service_test.go`
 - `internal/service/node/` — 日历节点：`service.go` `service_test.go`（含节假日/节气/财经事件 seed）
+- `internal/service/pouch/` — 锦囊：`service.go`(日常锦囊状态机/分享令牌) `daily.go`(每日生成/cron) `special.go`(专项生成/场景/配额)（含模板 seed）
 - `internal/event/bus.go` — 事件总线
-- `internal/handler/` — `auth_handler.go` `contact_handler.go` `node_handler.go` `deps.go`(Deps 聚合) `response.go` `health.go`
+- `internal/handler/` — `auth_handler.go` `contact_handler.go` `node_handler.go` `pouch_handler.go` `deps.go`(Deps 聚合) `response.go` `health.go`
 - `internal/middleware/jwt.go` — JWT 中间件（不 import handler，避免循环）
 - `internal/router/router.go` — 装配 public + protected(JWT) 组
 - `cmd/server/main.go` — 装配所有 service + 事件订阅
@@ -114,6 +115,8 @@ nohup npm run dev:h5 > /tmp/jinang-frontend.log 2>&1 &
 - `pages/login/index.vue` — `#ifdef MP-WEIXIN/H5` 条件编译双端登录
 - `pages/contacts/{index,edit}.vue` — 列表 + 编辑表单
 - `pages/mine/index.vue` — 用户中心 + 绑定/退出/联系人入口
+- `pages/index/index.vue` — 首页日常锦囊卡片（pending/opened/分享解锁）
+- `pages/special/create.vue` — 专项锦囊生成（场景选择/参数表单/配额弹层）
 - `components/{PrivacyPopup,BindPhonePopup,QuickAddGuide}.vue`
 - `stores/user.ts` — token/profile 持久化 + fetchMe
 - `utils/http.ts` — 封装 + 401 自动登出 + ApiError
