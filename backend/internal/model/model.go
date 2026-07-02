@@ -14,16 +14,60 @@ type BaseModel struct {
 // User is the unified account entity (WeChat OpenID + phone).
 type User struct {
 	BaseModel
-	Phone      *string `gorm:"uniqueIndex;size:20" json:"phone"`
-	WxOpenID   string `gorm:"index;size:64" json:"wx_open_id"`
-	WxUnionID  string `gorm:"index;size:64" json:"wx_union_id"`
-	Nickname   string `gorm:"size:64" json:"nickname"`
-	Avatar     string `gorm:"size:512" json:"avatar"`
-	Password   string `gorm:"size:128" json:"-"` // bcrypt hash, H5 only
-	Status     uint8  `gorm:"default:1" json:"status"`
-	FreeQuota  int    `gorm:"default:3" json:"free_quota"` // special pouch
-	InviteCode string `gorm:"uniqueIndex;size:16" json:"invite_code"`
-	InvitedBy  string `gorm:"index;size:16" json:"invited_by"`
+	Phone           *string    `gorm:"uniqueIndex;size:20" json:"phone"`
+	WxOpenID        string     `gorm:"index;size:64" json:"wx_open_id"`
+	WxUnionID       string     `gorm:"index;size:64" json:"wx_union_id"`
+	Nickname        string     `gorm:"size:64" json:"nickname"`
+	Avatar          string     `gorm:"size:512" json:"avatar"`
+	Password        string     `gorm:"size:128" json:"-"` // bcrypt hash, H5 only
+	Status          uint8      `gorm:"default:1;index:idx_user_status_cancel" json:"status"` // 1=active, 9=cancel_requested
+	FreeQuota       int        `gorm:"default:3" json:"free_quota"` // special pouch
+	InviteCode      string     `gorm:"uniqueIndex;size:16" json:"invite_code"`
+	InvitedBy       string     `gorm:"index;size:16" json:"invited_by"`
+	CancelRequestedAt *time.Time `json:"cancel_requested_at,omitempty"`
+}
+
+// UserPreferences stores user settings and preferences.
+type UserPreferences struct {
+	BaseModel
+	UserID        uint   `gorm:"uniqueIndex" json:"user_id"`
+	NotifyDaily   bool   `gorm:"default:true" json:"notify_daily"`      // daily pouch notification
+	NotifyNode    bool   `gorm:"default:true" json:"notify_node"`       // node reminder notification
+	NotifyEmail   bool   `gorm:"default:false" json:"notify_email"`     // email notification (if provided)
+	Theme         string `gorm:"size:16;default:'light'" json:"theme"` // light | dark (placeholder)
+	Language      string `gorm:"size:8;default:'zh'" json:"language"`   // zh | en (placeholder)
+	PrivacyLevel  string `gorm:"size:16;default:'normal'" json:"privacy_level"` // normal | strict
+}
+
+// ExportJob tracks async data export tasks.
+type ExportJob struct {
+	BaseModel
+	UserID     uint       `gorm:"index" json:"user_id"`
+	Status     string     `gorm:"size:16;index" json:"status"` // pending | processing | completed | failed
+	Format     string     `gorm:"size:8" json:"format"`        // json | csv
+	OSSURL     string     `gorm:"size:512" json:"oss_url,omitempty"`
+	ExpiresAt  *time.Time `json:"expires_at,omitempty"`
+	ErrorMsg   string     `gorm:"size:256" json:"error_msg,omitempty"`
+	FileSize   int64      `json:"file_size,omitempty"`
+	StartedAt  *time.Time `json:"started_at,omitempty"`
+	FinishedAt *time.Time `json:"finished_at,omitempty"`
+}
+
+// PouchFavorite records user favorite pouches.
+type PouchFavorite struct {
+	BaseModel
+	UserID   uint `gorm:"uniqueIndex:idx_fav_user_pouch" json:"user_id"`
+	PouchID  uint `gorm:"uniqueIndex:idx_fav_user_pouch" json:"pouch_id"`
+}
+
+// QuotaHistory records quota changes for audit.
+type QuotaHistory struct {
+	BaseModel
+	UserID   uint   `gorm:"index" json:"user_id"`
+	Change   int    `json:"change"`                    // +N or -N
+	Reason   string `gorm:"size:32" json:"reason"`     // init | generate | reward | invite | ad | admin
+	Detail   string `gorm:"size:128" json:"detail"`   // free text for context
+	Balance  int    `json:"balance"`                   // balance after change
 }
 
 // Contact is a manually entered person.

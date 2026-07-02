@@ -45,4 +45,9 @@ func Register(r *gin.Engine, d *handler.Deps) {
 	if d.Share != nil {
 		handler.NewShareHandler(d.Share).Register(protected)
 	}
+
+	// User center endpoints (all protected).
+	if d.User != nil && d.UserHistory != nil {
+		handler.NewUserHandler(d.User, d.UserHistory, d.ExportWorker).Register(protected)
+	}
 }

@@ -24,12 +24,16 @@ func main() {
 	}
 	if err := db.AutoMigrate(
 		&model.User{},
+		&model.UserPreferences{},
 		&model.Contact{},
 		&model.CalendarNode{},
 		&model.Pouch{},
+		&model.PouchFavorite{},
 		&model.PouchTemplate{},
 		&model.ShareLog{},
 		&model.DuoPouch{},
+		&model.ExportJob{},
+		&model.QuotaHistory{},
 	); err != nil {
 		panic(err)
 	}

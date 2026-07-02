@@ -11,19 +11,23 @@ import (
 	"github.com/jinang/mvp-backend/internal/service/node"
 	"github.com/jinang/mvp-backend/internal/service/pouch"
 	"github.com/jinang/mvp-backend/internal/service/share"
+	"github.com/jinang/mvp-backend/internal/service/user"
 )
 
 // Deps bundles the shared dependencies passed to every handler.
 type Deps struct {
-	DB      *gorm.DB
-	RDB     *redis.Client
-	Cfg     *config.Config
-	Log     *zap.Logger
-	AuthSvc auth.AuthService
-	JWT     auth.JWTService
-	Contact *contact.Service
-	Node    *node.Service
-	Pouch   *pouch.Service
-	Special *pouch.SpecialGenerator
-	Share   *share.Service
+	DB           *gorm.DB
+	RDB          *redis.Client
+	Cfg          *config.Config
+	Log          *zap.Logger
+	AuthSvc      auth.AuthService
+	JWT          auth.JWTService
+	Contact      *contact.Service
+	Node         *node.Service
+	Pouch        *pouch.Service
+	Special      *pouch.SpecialGenerator
+	Share        *share.Service
+	User         *user.Service
+	UserHistory  *user.PouchHistoryService
+	ExportWorker *user.ExportWorker
 }

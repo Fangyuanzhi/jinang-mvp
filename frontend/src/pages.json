@@ -8,7 +8,12 @@
     { "path": "pages/contacts/edit", "style": { "navigationBarTitleText": "联系人" } },
     { "path": "pages/contacts/index", "style": { "navigationBarTitleText": "联系人列表" } },
     { "path": "pages/special/create", "style": { "navigationBarTitleText": "专属锦囊" } },
-    { "path": "pages/invite/index", "style": { "navigationBarTitleText": "我的邀请" } }
+    { "path": "pages/invite/index", "style": { "navigationBarTitleText": "我的邀请" } },
+    { "path": "pages/mine/pouch-history", "style": { "navigationBarTitleText": "锦囊历史" } },
+    { "path": "pages/mine/preferences", "style": { "navigationBarTitleText": "偏好设置" } },
+    { "path": "pages/mine/account", "style": { "navigationBarTitleText": "账号与安全" } },
+    { "path": "pages/mine/privacy", "style": { "navigationBarTitleText": "隐私管理" } },
+    { "path": "pages/mine/help", "style": { "navigationBarTitleText": "帮助与反馈" } }
   ],
   "globalStyle": {
     "navigationBarTextStyle": "black",
