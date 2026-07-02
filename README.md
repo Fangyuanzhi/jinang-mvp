@@ -155,9 +155,9 @@ CLI 也支持：`openspec list`、`openspec validate`、`openspec archive <id>`�
 | 07 | `add-unboxing-interaction` | ✅ archived |
 | 08 | `add-share-referral` | ✅ archived |
 | 09 | `add-user-center` | ✅ archived |
-| 10 | `add-compliance-tracking` | proposed |
+| 10 | `add-compliance-tracking` | ✅ archived |
 
-落地顺序：01 → 02 → 03/04 → 05/06 → 07 → 08 → 09 → 10。当前 09 已完成，下一步 10（合规/埋点），最后收尾。交接信息见 `docs/HANDOFF.md`。
+落地顺序：01 → 02 → 03/04 → 05/06 → 07 → 08 → 09 → 10。全部 10 个 change 已完成归档，MVP 开发完成！交接信息见 `docs/HANDOFF.md`。
 
 ## Git 流程
 

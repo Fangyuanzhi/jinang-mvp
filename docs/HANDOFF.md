@@ -30,11 +30,11 @@
 | 07 | add-unboxing-interaction | ✅ 11/11 | 已归档 `2026-07-01-add-unboxing-interaction` |
 | 08 | add-share-referral | ✅ 14/14 | 已归档 `2026-07-01-add-share-referral` |
 | 09 | add-user-center | ✅ 14/14 | 已归档 `2026-07-02-add-user-center` |
-| 10 | add-compliance-tracking | 0/14 待做 | — |
+| 10 | add-compliance-tracking | ✅ 14/14 | 已归档 `2026-07-02-add-compliance-tracking` |
 
-`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`、`pouch-daily`、`pouch-special`、`unboxing`、`share-referral`、`user-center`。剩余 1 个 change 全部 `openspec validate` 通过。
+`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`、`pouch-daily`、`pouch-special`、`unboxing`、`share-referral`、`user-center`、`compliance-tracking`。全部 10 个 change 已归档，MVP 完成！
 
-**下一步**：10（合规/埋点），最后收尾。
+**下一步**：MVP 已完成，可进入联调测试、部署上线或启动 V2.0 规划。
 
 ## 4. 本地环境（关键，非默认配置）
 
