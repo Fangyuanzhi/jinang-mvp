@@ -29,12 +29,12 @@
 | 06 | add-special-pouch | ✅ 12/12 | 已归档 `2026-07-01-add-special-pouch` |
 | 07 | add-unboxing-interaction | ✅ 11/11 | 已归档 `2026-07-01-add-unboxing-interaction` |
 | 08 | add-share-referral | ✅ 14/14 | 已归档 `2026-07-01-add-share-referral` |
-| 09 | add-user-center | 0/14 待做 | — |
+| 09 | add-user-center | ✅ 14/14 | 已归档 `2026-07-02-add-user-center` |
 | 10 | add-compliance-tracking | 0/14 待做 | — |
 
-`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`、`pouch-daily`、`pouch-special`、`unboxing`、`share-referral`。剩余 2 个 change 全部 `openspec validate` 通过。
+`openspec/specs/` 已有：`account`、`project-skeleton`、`contact`、`calendar-node`、`pouch-daily`、`pouch-special`、`unboxing`、`share-referral`、`user-center`。剩余 1 个 change 全部 `openspec validate` 通过。
 
-**下一步**：09（用户中心）→ 10。
+**下一步**：10（合规/埋点），最后收尾。
 
 ## 4. 本地环境（关键，非默认配置）
 

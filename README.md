@@ -154,10 +154,10 @@ CLI 也支持：`openspec list`、`openspec validate`、`openspec archive <id>`�
 | 06 | `add-special-pouch` | ✅ archived |
 | 07 | `add-unboxing-interaction` | ✅ archived |
 | 08 | `add-share-referral` | ✅ archived |
-| 09 | `add-user-center` | proposed |
+| 09 | `add-user-center` | ✅ archived |
 | 10 | `add-compliance-tracking` | proposed |
 
-落地顺序：01 → 02 → 03/04 → 05/06 → 07 → 08 → 09 → 10。当前 08 已完成，下一步 09（用户中心），最后 10。交接信息见 `docs/HANDOFF.md`。
+落地顺序：01 → 02 → 03/04 → 05/06 → 07 → 08 → 09 → 10。当前 09 已完成，下一步 10（合规/埋点），最后收尾。交接信息见 `docs/HANDOFF.md`。
 
 ## Git 流程
 
