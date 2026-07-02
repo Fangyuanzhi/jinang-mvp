@@ -1,7 +1,11 @@
 # 后端构建阶段
-FROM golang:1.22-alpine AS builder
+FROM golang:1.23-alpine AS builder
 
 WORKDIR /app
+
+# 配置 Go 国内代理
+ENV GOPROXY=https://goproxy.cn,https://proxy.golang.com.cn,direct
+ENV GO111MODULE=on
 
 # 安装构建依赖
 RUN apk add --no-cache git

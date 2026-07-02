@@ -60,10 +60,32 @@ test_endpoint() {
     fi
 }
 
+# 测试根路径端点（无 API_PREFIX）
+test_root_endpoint() {
+    local name="$1"
+    local endpoint="$2"
+    local expected_code="${3:-200}"
+    
+    echo -n "Testing $name ... "
+    
+    local response_code=$(curl -s -w '%{http_code}' -o /tmp/curl_response.txt "${BASE_URL}${endpoint}" 2>/dev/null)
+    
+    if [ "$response_code" = "$expected_code" ]; then
+        echo -e "${GREEN}✓${NC} ($response_code)"
+        ((PASSED++))
+        return 0
+    else
+        echo -e "${RED}✗${NC} Expected $expected_code, got $response_code"
+        cat /tmp/curl_response.txt | head -100
+        ((FAILED++))
+        return 1
+    fi
+}
+
 echo "1. 基础健康检查"
 echo "----------------"
-test_endpoint "Health Check" "GET" "/healthz" 200
-test_endpoint "Ready Check" "GET" "/ready" 200
+test_root_endpoint "Health Check" "/healthz" 200
+test_root_endpoint "Ready Check" "/ready" 200
 echo ""
 
 echo "2. 匿名访问测试"
@@ -113,7 +135,7 @@ echo "-----------"
 echo -n "Testing rate limit (10 rapid requests)... "
 RATE_LIMIT_COUNT=0
 for i in {1..10}; do
-    CODE=$(curl -s -o /dev/null -w '%{http_code}' "${BASE_URL}${API_PREFIX}/healthz")
+    CODE=$(curl -s -o /dev/null -w '%{http_code}' "${BASE_URL}/healthz")
     if [ "$CODE" = "429" ]; then
         ((RATE_LIMIT_COUNT++))
     fi

@@ -1,62 +1,26 @@
 version: '3.8'
 
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: jinang-mysql
-    environment:
-      MYSQL_ROOT_PASSWORD: root_dev_pwd
-      MYSQL_DATABASE: jinang
-      MYSQL_USER: jinang
-      MYSQL_PASSWORD: jinang_dev_pwd
-      TZ: Asia/Shanghai
-    ports:
-      - "13306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "jinang", "-pjinang_dev_pwd"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
-    networks:
-      - jinang-network
-
-  redis:
-    image: redis:7-alpine
-    container_name: jinang-redis
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-    networks:
-      - jinang-network
-
   backend:
     build:
       context: .
       dockerfile: Dockerfile.backend
     container_name: jinang-backend
+    network_mode: host  # 使用主机网络
     environment:
       APP_ENV: production
       APP_PORT: 18080
       APP_JWT_SECRET: jinang-jwt-secret-change-in-production-32bytes!
       APP_SIGN_SECRET: jinang-sign-secret-change-in-prod-32bytes!
       
-      DB_HOST: mysql
-      DB_PORT: 3306
+      DB_HOST: 127.0.0.1
+      DB_PORT: 13306
       DB_USER: jinang
       DB_PASSWORD: jinang_dev_pwd
       DB_NAME: jinang
       DB_CHARSET: utf8mb4
       
-      REDIS_ADDR: redis:6379
+      REDIS_ADDR: 127.0.0.1:6379
       REDIS_PASSWORD: ""
       REDIS_DB: 0
       
@@ -77,56 +41,27 @@ services:
       
       LOG_LEVEL: info
       TZ: Asia/Shanghai
-    ports:
-      - "18080:18080"
-    depends_on:
-      mysql:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
     volumes:
       - ./words.txt:/root/words.txt:ro
-    networks:
-      - jinang-network
-    healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:18080/healthz"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
 
   migrate:
     build:
       context: .
       dockerfile: Dockerfile.backend
     container_name: jinang-migrate
+    network_mode: host  # 使用主机网络
     environment:
-      DB_HOST: mysql
-      DB_PORT: 3306
+      DB_HOST: 127.0.0.1
+      DB_PORT: 13306
       DB_USER: jinang
       DB_PASSWORD: jinang_dev_pwd
       DB_NAME: jinang
       DB_CHARSET: utf8mb4
       
-      REDIS_ADDR: redis:6379
+      REDIS_ADDR: 127.0.0.1:6379
       REDIS_PASSWORD: ""
       REDIS_DB: 0
-    depends_on:
-      mysql:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
     volumes:
       - ./words.txt:/root/words.txt:ro
-    networks:
-      - jinang-network
     entrypoint: ["./migrate"]
     restart: "no"
-
-volumes:
-  mysql_data:
-  redis_data:
-
-networks:
-  jinang-network:
-    driver: bridge
