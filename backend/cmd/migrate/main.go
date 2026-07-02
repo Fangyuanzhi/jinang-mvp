@@ -34,6 +34,7 @@ func main() {
 		&model.DuoPouch{},
 		&model.ExportJob{},
 		&model.QuotaHistory{},
+		&model.Event{},
 	); err != nil {
 		panic(err)
 	}

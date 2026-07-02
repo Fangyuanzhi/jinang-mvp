@@ -24,6 +24,7 @@ type User struct {
 	FreeQuota       int        `gorm:"default:3" json:"free_quota"` // special pouch
 	InviteCode      string     `gorm:"uniqueIndex;size:16" json:"invite_code"`
 	InvitedBy       string     `gorm:"index;size:16" json:"invited_by"`
+	PrivacyAgreedAt *time.Time `json:"privacy_agreed_at,omitempty"`
 	CancelRequestedAt *time.Time `json:"cancel_requested_at,omitempty"`
 }
 
@@ -68,6 +69,19 @@ type QuotaHistory struct {
 	Reason   string `gorm:"size:32" json:"reason"`     // init | generate | reward | invite | ad | admin
 	Detail   string `gorm:"size:128" json:"detail"`   // free text for context
 	Balance  int    `json:"balance"`                   // balance after change
+}
+
+// Event stores analytics events.
+type Event struct {
+	ID       uint   `gorm:"primaryKey" json:"id"`
+	UserID   *uint  `gorm:"index:idx_event_user_ts" json:"user_id,omitempty"`
+	AnonID   string `gorm:"size:64;index:idx_event_anon" json:"anon_id,omitempty"`
+	Name     string `gorm:"size:64;index" json:"name"`
+	Props    string `gorm:"type:text" json:"props,omitempty"` // JSON string
+	IP       string `gorm:"size:64;index" json:"ip"`
+	UA       string `gorm:"size:256" json:"ua,omitempty"`
+	TS       int64  `gorm:"index:idx_event_user_ts;index:idx_event_ts" json:"ts"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 // Contact is a manually entered person.

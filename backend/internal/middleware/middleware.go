@@ -8,6 +8,11 @@ import (
 	"go.uber.org/zap"
 )
 
+// Context key constants.
+const (
+	ContextKeyUID = "uid"
+)
+
 // RequestID injects a unique request id into the context and response header.
 func RequestID() gin.HandlerFunc {
 	return func(c *gin.Context) {

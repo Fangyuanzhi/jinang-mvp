@@ -50,4 +50,21 @@ func Register(r *gin.Engine, d *handler.Deps) {
 	if d.User != nil && d.UserHistory != nil {
 		handler.NewUserHandler(d.User, d.UserHistory, d.ExportWorker).Register(protected)
 	}
+
+	// Event tracking endpoints (allow anonymous tracking).
+	if d.Event != nil {
+		// Create a group that doesn't require auth
+		tracking := api.Group("")
+		handler.NewEventHandler(d.Event).Register(tracking)
+	}
+
+	// Apply rate limiting middleware
+	if d.RDB != nil {
+		limits := middleware.DefaultLimits()
+		api.Use(middleware.NewEndpointLimiter(d.RDB, limits))
+	}
+
+	// Apply signature middleware for critical endpoints
+	signConfig := middleware.DefaultSignConfig()
+	r.Use(middleware.SignMiddleware(signConfig))
 }

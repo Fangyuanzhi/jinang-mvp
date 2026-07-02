@@ -18,6 +18,8 @@ import (
 	"github.com/jinang/mvp-backend/internal/router"
 	"github.com/jinang/mvp-backend/internal/service/auth"
 	"github.com/jinang/mvp-backend/internal/service/contact"
+	"github.com/jinang/mvp-backend/internal/service/content"
+	eventsvc "github.com/jinang/mvp-backend/internal/service/event"
 	"github.com/jinang/mvp-backend/internal/service/node"
 	"github.com/jinang/mvp-backend/internal/service/pouch"
 	"github.com/jinang/mvp-backend/internal/service/share"
@@ -74,6 +76,12 @@ func main() {
 	userHistorySvc := user.NewPouchHistoryService(db)
 	exportWorker := user.NewExportWorker(db, log)
 
+	// Content moderation subsystem.
+	contentSvc := content.NewService(log)
+
+	// Event tracking subsystem.
+	eventSvc := eventsvc.NewService(db, log)
+
 	gin.SetMode(cfg.App.GinMode())
 	engine := gin.New()
 	engine.Use(
@@ -83,7 +91,7 @@ func main() {
 		middleware.AccessLog(log),
 	)
 
-	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Node: nodeSvc, Pouch: pouchSvc, Special: specialGen, Share: shareSvc, User: userSvc, UserHistory: userHistorySvc, ExportWorker: exportWorker}
+	deps := &handler.Deps{DB: db, RDB: rdb, Cfg: cfg, Log: log, AuthSvc: authSvc, JWT: jwtSvc, Contact: contactSvc, Content: contentSvc, Event: eventSvc, Node: nodeSvc, Pouch: pouchSvc, Special: specialGen, Share: shareSvc, User: userSvc, UserHistory: userHistorySvc, ExportWorker: exportWorker}
 	router.Register(engine, deps)
 
 	// Internal cron endpoints (protected by simple auth or internal network).

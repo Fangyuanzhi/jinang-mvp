@@ -1,0 +1,67 @@
+# Sensitive words list for content audit
+# Lines starting with # are comments
+# Each line is a banned word/phrase
+
+# Violent content
+暴力
+杀人
+炸弹
+爆炸
+恐怖主义
+c4炸药
+TNT
+枪支买卖
+弹药
+
+# Pornographic content
+色情
+黄色
+淫秽
+成人视频
+一夜情
+性交易
+
+# Gambling content
+赌博
+博彩
+彩票预测
+六合彩
+赌马
+网络赌场
+
+# Drug content
+毒品
+冰毒
+海洛因
+可卡因
+大麻
+吸毒
+贩毒
+制毒
+
+# Fraud content
+诈骗
+传销
+非法集资
+洗钱
+洗钱
+套现
+银行卡复制
+
+# Political sensitive (simplified for demo)
+反动
+颠覆
+
+# Compliance violations for finance/tickets
+买入必赚
+抄底必涨
+稳赚不赔
+代买股票
+内部消息
+最优价格
+最便宜
+必买
+代买
+代抢
+抢票脚本
+黄牛票

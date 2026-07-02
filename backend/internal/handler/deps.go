@@ -8,6 +8,8 @@ import (
 	"github.com/jinang/mvp-backend/internal/config"
 	"github.com/jinang/mvp-backend/internal/service/auth"
 	"github.com/jinang/mvp-backend/internal/service/contact"
+	"github.com/jinang/mvp-backend/internal/service/content"
+	"github.com/jinang/mvp-backend/internal/service/event"
 	"github.com/jinang/mvp-backend/internal/service/node"
 	"github.com/jinang/mvp-backend/internal/service/pouch"
 	"github.com/jinang/mvp-backend/internal/service/share"
@@ -23,6 +25,8 @@ type Deps struct {
 	AuthSvc      auth.AuthService
 	JWT          auth.JWTService
 	Contact      *contact.Service
+	Content      *content.Service
+	Event        *event.Service
 	Node         *node.Service
 	Pouch        *pouch.Service
 	Special      *pouch.SpecialGenerator

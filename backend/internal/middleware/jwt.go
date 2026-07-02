@@ -29,10 +29,10 @@ func JWT(parse func(string) (*auth.Claims, error), revoked func(context.Context,
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"code": auth.CodeTokenRevoked, "msg": "token 已注销", "data": nil})
 			return
 		}
-		c.Set("claims", claims)
-		c.Set("uid", claims.UID)
-		c.Next()
-	}
+	c.Set("claims", claims)
+	c.Set(ContextKeyUID, claims.UID)
+	c.Next()
+}
 }
 
 // UIDFrom extracts the authenticated uid from the context, or 0 if absent.
